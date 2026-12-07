@@ -128,37 +128,7 @@ The PowerShell assignment above applies only to that PowerShell process and
 programs started from it. To launch VS Code from there, use `code .`; or set
 `HOME` in your Windows user environment and restart VS Code.
 
-### 1.4 Required Zephyr changes
-
-The West runner workflows depend on external STM32 Wireless changes to Zephyr
-for reliable `west debug` and `west attach`, particularly the OpenOCD
-non-reset attach path. These changes are not supplied by cloning
-`z_stm32w_config`; they are proposed in the currently unmerged
-[Zephyr pull request #121062](https://github.com/zephyrproject-rtos/zephyr/pull/121062). Until it is merged, retrieve the PR branch from my fork and apply its
-five commits to your Zephyr checkout:
-
-```sh
-git remote add asm5878 https://github.com/asm5878/zephyr.git
-git fetch asm5878 stm32wbax_stdby_debug
-git cherry-pick 47cef5b83db6e51c240726baa296b5d32aae3439
-git cherry-pick 0834878624e781e31fa0f4783d6f4c5bbb0bc6c0
-git cherry-pick b80296a89e3aa345da00e6c93b6d0171d08590b9
-git cherry-pick 311e797a73a3ad6bfdabb6ceb97bc10f65d87454
-git cherry-pick d6391363084e82752db0fcdb1226ed298d7f472b
-```
-
-Run the cherry-pick commands in order. If you already added my remote, skip
-the `remote add` command.
-Without these changes, the commands or board-specific reset/attach behavior will not 
-work as documented.
-
-Once the pull request will be merged in the upstream, these local cherry-picks will be 
-no longer required (and this paragraph will be removed).
-
-If you are not used to git cherry-pick command and you are not able to manage git conflicts,
-please have a look at the modifications and apply them manually to your zephyr baseline. 
-
-### 1.5 Debug build configuration
+### 1.4 Debug build configuration
 
 For source-level debugging with Zephyr thread information, enable these
 configs in your application configuration:
@@ -170,7 +140,7 @@ CONFIG_THREAD_NAME=y
 CONFIG_DEBUG_THREAD_INFO=y
 ```
 
-### 1.6 West debug, attach, and GDB commands
+### 1.5 West debug, attach, and GDB commands
 
 West `debug` uses the selected runner to load the image onto the target, reset
 the SoC, and start an interactive GDB session.
@@ -224,9 +194,9 @@ commands are:
 
 **Prerequisite:** Before using the GUI, verify that command-line `west debug`
 and `west attach` both work for the selected board, build directory, and
-runner. Configure the application as described in section 1.5 and apply the
-Zephyr changes in section 1.4 where required. Cortex-Debug uses the same West
-runner and cannot compensate for a failing CLI debug or attach setup.
+runner. Configure the application as described in section 1.4. Cortex-Debug
+uses the same West runner and cannot compensate for a failing CLI debug or
+attach setup.
 
 ### 2.1 Clone the GUI workspace
 
@@ -363,10 +333,10 @@ properly tracking standby entry and resume.
 
 | Step | Action |
 | --- | --- |
-| Prepare | Apply the Zephyr changes from section 1.4 where required, build the application with the debug options in section 1.5, and confirm the selected board and runner. |
+| Prepare | Build the application with the debug options in section 1.4 and confirm the selected board and runner. |
 | Launch a debug session | Run `west debug` to use the default `build` directory and runner. For WBA boards, add `-r pyocd --tool-opt=-M=under-reset` to select PyOCD. Debug loads the current image; use `--no-load` explicitly to skip loading. Use `-d <build-dir>` for a different build directory. |
 | Attach to a running target | Run `west attach --cmd-pre-init "set NO_RESET_ATTACH 1"` with the default OpenOCD runner, or `west attach -r pyocd` to select PyOCD. Use `-d <build-dir>` for a different build directory. |
-| Debug | Use GDB commands such as `break`, `continue`, `next`, `bt`, and `info threads`; see section 1.6. |
+| Debug | Use GDB commands such as `break`, `continue`, `next`, `bt`, and `info threads`; see section 1.5. |
 
 #### GUI debugging
 
