@@ -365,7 +365,9 @@ work on the Cortex-Debug extension.
 
 ## 5. TODO
 
-1. Validate all debug workflows, including relative Zephyr SDK paths, on
-  Windows, Linux, and macOS with supported probes.
+1. Validate all debug workflows, including relative Zephyr SDK paths, on Linux
+  and macOS with supported probes.
 2. Identify, track, and upstream the external Zephyr patches needed for
   reliable West `debug` and `attach` support across the STM32 Wireless boards.
+3. Show a pop-up highlighting use cases that are not supported.
+4. Show a pop-up when the `.gdbinit` configuration file is not accessible.
