@@ -25,6 +25,32 @@
 		},
 		"z_stm32w_config.buildDirectory": "build",
 		"terminal.integrated.stickyScroll.enabled": false,
+
+		// Use VS Code's shell startup hooks for Bash, Zsh, and PowerShell.
+		"terminal.integrated.shellIntegration.enabled": true,
+		"terminal.integrated.env.linux": {
+			"VSCODE_PYTHON_BASH_ACTIVATE": ". \"$HOME/zephyrproject/.venv/bin/activate\"",
+			"VSCODE_PYTHON_ZSH_ACTIVATE": ". \"$HOME/zephyrproject/.venv/bin/activate\""
+		},
+		"terminal.integrated.env.osx": {
+			"VSCODE_PYTHON_BASH_ACTIVATE": ". \"$HOME/zephyrproject/.venv/bin/activate\"",
+			"VSCODE_PYTHON_ZSH_ACTIVATE": ". \"$HOME/zephyrproject/.venv/bin/activate\""
+		},
+		"terminal.integrated.env.windows": {
+			"Z_STM32W_ZEPHYR_ROOT": "${workspaceFolder:zephyrproject}",
+			"VSCODE_PYTHON_BASH_ACTIVATE": ". \"$(cygpath -u \"$Z_STM32W_ZEPHYR_ROOT\")/.venv/Scripts/activate\"",
+			"VSCODE_PYTHON_PWSH_ACTIVATE": "& (Join-Path $env:Z_STM32W_ZEPHYR_ROOT '.venv\\Scripts\\Activate.ps1')"
+		},
+		"terminal.integrated.profiles.windows": {
+			"Command Prompt": {
+				"path": "${env:ComSpec}",
+				"args": "/S /K \"\"%Z_STM32W_ZEPHYR_ROOT%\\.venv\\Scripts\\activate.bat\"\""
+			}
+		},
+		// Prevent the Python extension from activating a different interpreter afterward.
+		"python-envs.terminal.autoActivationType": "off",
+		"python.terminal.activateEnvironment": false,
+
 		"cortex-debug.gdbPath": "${workspaceFolder:z_stm32w_config}/../../zephyr-sdk-1.0.1/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb.exe",
 		"cortex-debug.variableUseNaturalFormat": false
 	},
