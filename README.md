@@ -85,16 +85,14 @@ version `0.46.0`.
   VS Code tasks use the workspace venv directly and and West's`pyocd` runner uses
   the Python package from that environment.
 
-| Zephyr board | PyOCD target | OpenOCD support |
+| Zephyr board | PyOCD (target) | OpenOCD |
 | --- | --- | --- |
-| `nucleo_wba65ri` | `stm32wba65rivx` | Basic support with the Zephyr SDK `1.0.1` OpenOCD; full support requires an OpenOCD build with STM32WBA6x support. |
-| `nucleo_wba55cg` | `stm32wba55cgux` | Supported by the Zephyr SDK OpenOCD. |
-| `nucleo_wba25ce1` | `stm32wba25ceux` | Not configured out of the box: Zephyr lists the runner but does not supply a board `openocd.cfg`. |
-| `nucleo_wb09ke` | `stm32wb09kevx` | Not supported by this setup: Zephyr does not list an OpenOCD runner for this board. |
+| `nucleo_wba65ri` | ✅ `stm32wba65rivx` | ✅ |
+| `nucleo_wba55cg` | ✅ `stm32wba55cgux` | ✅ |
+| `nucleo_wba25ce1` | ✅ `stm32wba25ceux` | ❌ |
+| `nucleo_wb09ke` | ✅ `stm32wb09kevx` | ❌ |
 
-The WBA65 board has received the most extensive debug testing. Its basic
-OpenOCD support uses the WBA5x configuration, without device identification
-or software breakpoints.
+The WBA65 board has received the most extensive debug testing.
 
 If PyOCD does not recognize the target, update/search the pack index and
 install the matching CMSIS Device Family Pack (DFP) from the active venv.
