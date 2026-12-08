@@ -85,6 +85,17 @@ version `0.46.0`.
   VS Code tasks use the workspace venv directly and and West's`pyocd` runner uses
   the Python package from that environment.
 
+| Zephyr board | PyOCD target | OpenOCD support |
+| --- | --- | --- |
+| `nucleo_wba65ri` | `stm32wba65rivx` | Basic support with the Zephyr SDK `1.0.1` OpenOCD; full support requires an OpenOCD build with STM32WBA6x support. |
+| `nucleo_wba55cg` | `stm32wba55cgux` | Supported by the Zephyr SDK OpenOCD. |
+| `nucleo_wba25ce1` | `stm32wba25ceux` | Not configured out of the box: Zephyr lists the runner but does not supply a board `openocd.cfg`. |
+| `nucleo_wb09ke` | `stm32wb09kevx` | Not supported by this setup: Zephyr does not list an OpenOCD runner for this board. |
+
+The WBA65 board has received the most extensive debug testing. Its basic
+OpenOCD support uses the WBA5x configuration, without device identification
+or software breakpoints.
+
 If PyOCD does not recognize the target, update/search the pack index and
 install the matching CMSIS Device Family Pack (DFP) from the active venv.
 For the STM32WBA65RI, run these commands from the Zephyr workspace root:
@@ -227,18 +238,8 @@ GDB and the ARM compiler are resolved from `../../zephyr-sdk-1.0.1`, relative to
 This matches the layout where `zephyr-sdk-1.0.1` is in the user's home directory and this
 repository is nested under the Zephyr workspace
 
-The PyOCD targets mapped by the workspace are:
-
-| Zephyr board | PyOCD target |
-| --- | --- |
-| `nucleo_wba65ri` | `stm32wba65rivx` |
-| `nucleo_wba55cg` | `stm32wba55cgux` |
-| `nucleo_wba25ce1` | `stm32wba25ceux` |
-| `nucleo_wb09ke` | `stm32wb09kevx` |
-
-The WBA65 board has received the most extensive debug testing. Target names
-identify MCU parts, not Zephyr board names. WB09 may require installing the
-DFP described in section 1.2.
+See [section 1.2](#12-where-the-tools-come-from) for board support and PyOCD
+target names. WB09 may require installing its CMSIS Device Family Pack.
 
 ### 2.3 VS Code GUI: Cortex-Debug
 
