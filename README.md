@@ -225,10 +225,14 @@ Open `z_stm32w_config.code-workspace` in VS Code by double-clicking it.
 
 To keep Zephyr-specific extensions and settings separate from other projects, you can create a VS Code profile named `Zephyr` and associate it with this workspace.
 
-Install the VS Code **Cortex-Debug** extension (`marus25.cortex-debug`),
-available from Extensions.
+The workspace recommends these VS Code extensions:
 
-The workspace also recommends the C/C++ extension pack and Embedded Tools.
+- **Cortex-Debug** (`marus25.cortex-debug`): required for the Debug and Attach profiles.
+- **C/C++** (`ms-vscode.cpptools`): provides IntelliSense and the `$gcc` problem
+  matcher used by the West tasks. The C/C++ Extension Pack is not needed.
+- **Serial Monitor** (`ms-vscode.vscode-serial-monitor`): optional, for viewing UART logs.
+
+The Python and Embedded Tools extensions are not required.
 
 The VS Code tasks invoke the virtual-environment tools directly. 
 The task paths select `.venv/Scripts` on Windows and `.venv/bin` on Linux/macOS.

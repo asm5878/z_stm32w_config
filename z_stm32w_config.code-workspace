@@ -514,9 +514,7 @@
 	},
 	"extensions": {
 		"recommendations": [
-			"ms-vscode.cpptools-extension-pack",
-			"ms-python.python",
-			"ms-vscode.vscode-embedded-tools",
+			"ms-vscode.cpptools",
 			"ms-vscode.vscode-serial-monitor",
 			"marus25.cortex-debug"
 		]
